@@ -557,6 +557,29 @@
             transform: none
         }
 
+        /* BACK TO PORTFOLIO BUTTON */
+        .back-btn {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 9999;
+            padding: 13px 24px;
+            border-radius: 30px;
+            background: linear-gradient(120deg, #7c5cff, #22d3ee);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(124, 92, 255, .45);
+            transition: .3s;
+            animation: fadeUp .8s ease both
+        }
+
+        .back-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(34, 211, 238, .5)
+        }
+
         @media(max-width:820px) {
             .links a {
                 display: none
@@ -783,14 +806,16 @@
         <p>A Portfolio Project by <b>Dhruv Rastogi</b> ❤️</p>
     </footer>
 
+    <a href="javascript:history.back()" class="back-btn">← Back to Portfolio</a>
+
     <script>
         const places = [
-            {name: "Goa", tag: "Beach Paradise", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800", desc: "Golden beaches, water sports, nightlife aur beautiful sunset ke liye India ki sabse fun jagah.", price: "₹9,999"},
-            {name: "Jaipur", tag: "Royal City", img: "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800", desc: "Pink City ke forts, palaces, bazaars aur royal Rajasthani culture ka shandaar experience.", price: "₹7,499"},
-            {name: "Manali", tag: "Snow Adventure", img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", desc: "Barf wale pahad, rivers, adventure activities aur thandi hawaon wali perfect mountain trip.", price: "₹11,999"},
-            {name: "Kerala", tag: "God's Own Country", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800", desc: "Houseboat, backwaters, hariyali aur shanti. Nature lovers ke liye jannat jaisi jagah.", price: "₹13,999"},
-            {name: "Agra", tag: "City Of Love", img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800", desc: "Duniya ke sabse khoobsurat Taj Mahal ko paas se dekho aur Mughal history ko mehsoos karo.", price: "₹5,999"},
-            {name: "Varanasi", tag: "Spiritual City", img: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800", desc: "Ganga aarti, purani galiyan, mandir aur spiritual shanti ka anokha sangam.", price: "₹6,499"}
+            { name: "Goa", tag: "Beach Paradise", img: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=800", desc: "Golden beaches, water sports, nightlife aur beautiful sunset ke liye India ki sabse fun jagah.", price: "₹9,999" },
+            { name: "Jaipur", tag: "Royal City", img: "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800", desc: "Pink City ke forts, palaces, bazaars aur royal Rajasthani culture ka shandaar experience.", price: "₹7,499" },
+            { name: "Manali", tag: "Snow Adventure", img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800", desc: "Barf wale pahad, rivers, adventure activities aur thandi hawaon wali perfect mountain trip.", price: "₹11,999" },
+            { name: "Kerala", tag: "God's Own Country", img: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800", desc: "Houseboat, backwaters, hariyali aur shanti. Nature lovers ke liye jannat jaisi jagah.", price: "₹13,999" },
+            { name: "Agra", tag: "City Of Love", img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800", desc: "Duniya ke sabse khoobsurat Taj Mahal ko paas se dekho aur Mughal history ko mehsoos karo.", price: "₹5,999" },
+            { name: "Varanasi", tag: "Spiritual City", img: "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800", desc: "Ganga aarti, purani galiyan, mandir aur spiritual shanti ka anokha sangam.", price: "₹6,499" }
         ];
         function showPlaces(list) {
             document.getElementById("cards").innerHTML = list.length ? list.map(p =>
@@ -805,7 +830,7 @@
             const value = e.target.value.toLowerCase();
             showPlaces(places.filter(p => p.name.toLowerCase().includes(value)));
         });
-        function getEntries() {return JSON.parse(localStorage.getItem("travelloEnquiries") || "[]");}
+        function getEntries() { return JSON.parse(localStorage.getItem("travelloEnquiries") || "[]"); }
         function showEntries() {
             const list = getEntries();
             document.getElementById("total").innerText = list.length;
@@ -843,9 +868,9 @@
         }
         showEntries();
         const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {if (entry.isIntersecting) entry.target.classList.add("show");});
+            entries.forEach(function (entry) { if (entry.isIntersecting) entry.target.classList.add("show"); });
         });
-        document.querySelectorAll(".reveal").forEach(function (el) {observer.observe(el);});
+        document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
     </script>
 </body>
 
